@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyan Setu — College Jigree: College Simplified. Life Unlocked.</title>
+<meta name="description" content="Gyan Setu is a creator-first platform closing Nepal's college equity gap through free infotainment content and trust-based services.">
+
+<!-- Fonts: Fraunces for display, Plus Jakarta Sans for body, JetBrains Mono for data/labels -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for Real Brand Icons (TikTok, YouTube, WhatsApp) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Lucide Icons System -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+/* ============================================================
+   TOKENS, SPACING SYSTEM & CORE THEMING
+   ============================================================ */
+:root {
+  --cream:        #FBF6EC;
+  --cream-warm:   #F2EAD8;
+  --paper:        #FFFEFB;
+  --ink:          #26202E;
+  --ink-soft:     #58506A;
+  --purple:       #7C5CBF;
+  --purple-deep:  #4A3564;
+  --purple-pale:  #EAE1F7;
+  --teal:         #2F9C93;
+  --teal-deep:    #1E5F5A;
+  --teal-pale:    #DDF0EC;
+  --gold:         #E7A23D;
+  --gold-deep:    #B87A1F;
+  --line:         rgba(38,32,46,0.12);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Premium Responsive Structural Layout Units */
+  --container:    1200px;
+  --radius:       16px;
+  --shadow-soft:  0 20px 40px -15px rgba(74,53,100,0.08), 0 30px 60px -20px rgba(74,53,100,0.05);
+  --shadow-hard:  0 8px 20px -6px rgba(38,32,46,0.06), 0 1px 3px rgba(38,32,46,0.02);
+  --ease-signature: cubic-bezier(0.25, 1, 0.5, 1);
+  
+  /* System Spacing Scale Tokens */
+  --space-xs:     clamp(0.5rem, 1vw, 0.75rem);
+  --space-sm:     clamp(0.75rem, 1.5vw, 1.125rem);
+  --space-md:     clamp(1.25rem, 2.5vw, 1.75rem);
+  --space-lg:     clamp(2rem, 4vw, 3rem);
+  --space-xl:     clamp(4rem, 7vw, 6.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+@media (min-width: 2000px) { html { font-size: 18px; } }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--gold); color: var(--purple-deep); }
+
+img, svg { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+section { 
+  position: relative; 
+  padding: var(--space-xl) 0; 
+  scroll-margin-top: 72px; 
+}
+
+.section-alt { background: var(--cream-warm); }
+.section-dark { background: var(--purple-deep); color: var(--cream); }
+.section-dark .eyebrow { color: var(--gold); }
+.section-dark .muted { color: rgba(251, 246, 236, 0.65); }
+
+/* Typography Scale Hierarchy */
+.section-head { max-width: 720px; margin-bottom: var(--space-lg); }
+.section-head.centered { margin-left: auto; margin-right: auto; text-align: center; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; color: inherit; }
+h1 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -0.01em; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-family: var(--font-body); font-weight: 700; letter-spacing: -0.01em; }
+
+.lede { font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.5; color: var(--ink-soft); margin-top: var(--space-sm); font-weight: 400; }
+.section-dark .lede { color: rgba(251, 246, 236, 0.85); }
+.muted { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* Premium Universal Button Architecture */
+.btn-primary, .btn-ghost, .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: all 0.2s var(--ease-signature);
+  min-height: 40px;
+}
+.btn-primary { background: var(--ink); color: var(--cream); }
+.btn-primary:hover { background: var(--purple); transform: translateY(-1px); box-shadow: var(--shadow-hard); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost { border: 1.5px solid var(--line); color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: rgba(38, 32, 46, 0.04); border-color: var(--ink); }
+
+/* ============================================================
+   THE BRIDGE — Interactive Scroll Progress Indicator
+   ============================================================ */
+#bridge-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 1000;
+  pointer-events: none;
+}
+#bridge-progress svg { width: 100%; height: 100%; display: block; }
+#bridge-fill {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+/* ============================================================
+   HEADER & NAVIGATION BAR
+   ============================================================ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 14px 0;
+  background: rgba(251, 246, 236, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease-signature), box-shadow 0.3s var(--ease-signature), background 0.3s ease;
+}
+header.scrolled { 
+  border-color: var(--line); 
+  box-shadow: 0 4px 20px -10px rgba(38, 32, 46, 0.08);
+  background: rgba(251, 246, 236, 0.9);
+}
+header .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); }
+
+.brand-mark { display: flex; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+.brand-mark .sub-brand { font-size: 0.75rem; font-family: var(--font-mono); font-weight: 600; color: var(--purple); background: var(--purple-pale); padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+
+.nav-scroll-wrap { display: flex; align-items: center; }
+nav.primary-nav { display: inline-flex; gap: 4px; align-items: center; background: rgba(38, 32, 46, 0.03); padding: 4px; border-radius: 100px; }
+nav.primary-nav a {
+  font-size: 0.8rem; font-weight: 600; color: var(--ink-soft);
+  padding: 6px 12px; border-radius: 100px; transition: all 0.2s var(--ease-signature);
+  white-space: nowrap;
+}
+nav.primary-nav a:hover { color: var(--purple); }
+nav.primary-nav a.active { color: var(--purple-deep); background: var(--paper); box-shadow: var(--shadow-hard); }
+
+.menu-toggle { display: none; padding: 6px; color: var(--ink); align-items: center; justify-content: center; }
+
+@media (max-width: 1024px) {
+  nav.primary-nav, header .nav-cta { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+
+/* Mobile Drawer Context */
+#mobile-nav {
+  position: fixed; inset: 0; z-index: 950; background: var(--purple-deep);
+  display: flex; flex-direction: column; padding: 90px var(--space-md) var(--space-md);
+  transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
+#mobile-nav.open { transform: translateX(0); }
+#mobile-nav a {
+  color: var(--cream); font-family: var(--font-display);
+  font-size: 1.75rem; padding: 12px 0; border-bottom: 1px solid rgba(251, 246, 236, 0.08);
+}
+#mobile-nav .close-btn { position: absolute; top: 16px; right: 20px; padding: 8px; color: var(--cream); }
+
+/* ============================================================
+   ADVANCED ANIMATIONS & REVEALS
+   ============================================================ */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-sm);
+}
+.eyebrow::before { content: ''; width: 16px; height: 1.5px; background: currentColor; }
+
+.reveal { 
+  opacity: 0; 
+  transform: translateY(20px); 
+  transition: opacity 0.8s var(--ease-signature), transform 0.8s var(--ease-signature); 
+  will-change: transform, opacity;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: var(--space-lg);
+  background:
+    radial-gradient(circle at 15% 20%, var(--teal-pale) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, var(--purple-pale) 0%, transparent 40%),
+    var(--cream);
+}
+.hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-lg); align-items: center; width: 100%; }
+@media (max-width: 992px) { 
+  .hero { text-align: center; }
+  .hero-grid { grid-template-columns: 1fr; gap: var(--space-lg); } 
+}
+
+.hero-tagline {
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--purple); text-transform: uppercase; margin-bottom: var(--space-xs); display: block;
+}
+.hero h1 em { font-style: italic; font-weight: 500; color: var(--purple); }
+.hero .lede { max-width: 580px; margin-bottom: var(--space-md); }
+@media (max-width: 992px) { .hero .lede { margin-left: auto; margin-right: auto; } }
+
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: var(--space-md); }
+@media (max-width: 992px) { .hero-ctas { justify-content: center; } }
+
+.hero-stat-strip { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+@media (max-width: 992px) { .hero-stat-strip { justify-content: center; } }
+.hero-stat .num { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.5rem); font-weight: 600; color: var(--purple-deep); display: block; line-height: 1; }
+.hero-stat .label { font-size: 0.8rem; color: var(--ink-soft); margin-top: 4px; max-width: 160px; display: block; }
+
+.hero-visual { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+.bridge-card {
+  background: var(--paper); border-radius: 24px; padding: var(--space-sm); box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line); position: relative; overflow: hidden;
+  transition: transform 0.3s var(--ease-signature);
+}
+.bridge-card:hover { transform: translateY(-2px); }
+.bridge-caption { margin-top: 12px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); display: flex; justify-content: space-between; padding: 0 4px; }
+.float-chip {
+  position: absolute; background: var(--paper); border-radius: 100px; padding: 8px 14px; box-shadow: var(--shadow-hard);
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); white-space: nowrap; z-index: 5;
+}
+.float-chip.chip-1 { top: -12px; right: 12px; color: var(--teal-deep); animation: float1 5s ease-in-out infinite; }
+.float-chip.chip-2 { bottom: 12px; left: -20px; color: var(--gold-deep); animation: float2 5s ease-in-out infinite; }
+@media (max-width: 480px) { .float-chip.chip-2 { left: 4px; bottom: -12px; } }
+
+@keyframes float1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes float2 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* ============================================================
+   GRID LAYOUT CONTAINER ENHANCEMENTS & COMPONENT CARDS
+   ============================================================ */
+.grid { display: grid; gap: var(--space-md); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 992px) { 
+  .grid-3 { grid-template-columns: repeat(2, 1fr); } 
+  .grid-4 { grid-template-columns: repeat(2, 1fr); } 
+}
+@media (max-width: 568px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--paper); border-radius: var(--radius); padding: var(--space-md); border: 1px solid var(--line);
+  transition: transform 0.3s var(--ease-signature), box-shadow 0.3s var(--ease-signature), border-color 0.3s var(--ease-signature);
+  display: flex; flex-direction: column; gap: 10px; height: 100%;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: transparent; }
+.card p { color: var(--ink-soft); font-size: 0.95rem; }
+.card .icon-wrap {
+  width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--purple-pale); color: var(--purple-deep); font-size: 1.15rem; margin-bottom: 4px;
+}
+.card .icon-wrap.teal { background: var(--teal-pale); color: var(--teal-deep); }
+.card .icon-wrap.gold { background: #FBEAD2; color: var(--gold-deep); }
+
+.stat-card {
+  background: var(--paper); border-radius: var(--radius); padding: var(--space-md) var(--space-sm); border: 1px solid var(--line);
+  text-align: center; display: flex; flex-direction: column; justify-content: center;
+  transition: transform 0.3s var(--ease-signature), box-shadow 0.3s var(--ease-signature);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.stat-card .num { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.25rem, 4vw, 3rem); color: var(--purple-deep); line-height: 1; }
+.stat-card .desc { margin-top: 8px; font-size: 0.85rem; color: var(--ink-soft); font-weight: 500; padding: 0 8px; }
+.stat-card.negative .num { color: var(--gold-deep); }
+
+/* ============================================================
+   THE STRUGGLE GAP (Problem Framework)
+   ============================================================ */
+.gap-quote {
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem); line-height: 1.4; color: var(--purple-deep);
+  border-left: 3px solid var(--gold); padding-left: var(--space-sm); margin: var(--space-lg) 0; max-width: 800px;
+}
+.gap-quote .source-tag { font-family: var(--font-mono); font-style: normal; font-size: 0.75rem; color: var(--ink-soft); text-transform: uppercase; margin-top: 8px; display: block; letter-spacing: 0.05em; }
+
+.force-row {
+  display: grid; grid-template-columns: 24px 1fr; gap: var(--space-sm); align-items: start;
+  padding: var(--space-sm) 0; border-top: 1px solid var(--line);
+  transition: padding-left 0.2s var(--ease-signature), background 0.2s ease;
+}
+.force-row:hover { padding-left: 8px; background: rgba(38, 32, 46, 0.01); }
+.force-row:last-child { border-bottom: 1px solid var(--line); }
+.force-num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--teal); font-weight: 600; line-height: 1.4; }
+
+/* ============================================================
+   FLYWHEEL SYSTEM DIAGRAM
+   ============================================================ */
+.flywheel-wrap { display: flex; justify-content: center; padding: var(--space-sm) 0; }
+.flywheel { position: relative; width: min(460px, 85vw); aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; }
+.flywheel .fw-node {
+  position: absolute; width: 136px; text-align: center; padding: 12px 10px; background: var(--paper);
+  border-radius: 12px; box-shadow: var(--shadow-hard); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--purple-deep);
+  transition: transform 0.3s var(--ease-signature), box-shadow 0.3s var(--ease-signature);
+  z-index: 2;
+}
+.flywheel .fw-node:hover { transform: scale(1.05); box-shadow: var(--shadow-soft); }
+.flywheel .fw-node .fw-sub { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.68rem; color: var(--ink-soft); margin-top: 4px; text-transform: none; }
+
+.flywheel .fw-node.n1 { top: 0; left: 50%; transform: translateX(-50%); }
+.flywheel .fw-node.n2 { top: 50%; right: -20px; transform: translateY(-50%); }
+.flywheel .fw-node.n3 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.flywheel .fw-node.n4 { top: 50%; left: -20px; transform: translateY(-50%); }
+
+@media (max-width: 520px) {
+  .flywheel { height: auto; aspect-ratio: auto; flex-direction: column; gap: 12px; width: 100%; }
+  .flywheel .fw-node { position: static; width: 100%; transform: none !important; }
+  .flywheel svg.fw-ring, .flywheel .fw-center { display: none; }
+}
+
+.flywheel svg.fw-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: rotateRing 60s linear infinite; z-index: 1; }
+@keyframes rotateRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.fw-ring circle { fill: none; stroke: rgba(251,246,236,0.25); stroke-width: 1.5; stroke-dasharray: 4 6; }
+.section-dark .fw-ring circle { stroke: rgba(251, 246, 236, 0.2); }
+.fw-center { text-align: center; font-family: var(--font-display); font-style: italic; font-size: 0.9rem; color: rgba(251, 246, 236, 0.8); max-width: 130px; z-index: 2; }
+
+/* ============================================================
+   INTERACTIVE TIMELINE COMPONENTS
+   ============================================================ */
+.timeline { position: relative; padding-left: 28px; max-width: 720px; margin: 0 auto; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1.5px; background: var(--line); }
+.timeline-item { position: relative; padding-bottom: var(--space-md); opacity: 0; transform: translateY(10px); transition: all 0.5s var(--ease-signature); }
+.timeline-item.active-item { opacity: 1; transform: translateY(0); }
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -28px; top: 4px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--cream); border: 3.5px solid var(--purple); transition: all 0.3s var(--ease-signature);
+}
+.timeline-item.active-item::before { background: var(--purple); box-shadow: 0 0 0 4px var(--purple-pale); }
+.timeline-item.alt::before { border-color: var(--teal); }
+.timeline-item.alt.active-item::before { background: var(--teal); box-shadow: 0 0 0 4px var(--teal-pale); }
+.timeline-item .phase-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--teal-deep); font-weight: 600; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.timeline-item ul { list-style: none; margin-top: 8px; display: grid; gap: 6px; }
+.timeline-item li { font-size: 0.9rem; color: var(--ink-soft); padding-left: 14px; position: relative; }
+.timeline-item li::before { content: '·'; position: absolute; left: 0; font-weight: bold; color: var(--purple); }
+
+.roadmap-horizontal { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); position: relative; }
+.roadmap-horizontal::before { content: ''; position: absolute; top: 7px; left: 10%; right: 10%; height: 1.5px; background: var(--line); }
+.roadmap-col { position: relative; padding-top: 24px; }
+.roadmap-col::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--cream); border: 3.5px solid var(--purple); transition: all 0.3s var(--ease-signature);
+}
+.roadmap-col.alt::before { border-color: var(--gold); }
+.roadmap-col.reveal-visible::before { background: var(--purple); box-shadow: 0 0 0 4px var(--purple-pale); }
+.roadmap-col.alt.reveal-visible::before { background: var(--gold); box-shadow: 0 0 0 4px #FBEAD2; }
+.roadmap-col ul { list-style: none; margin-top: 8px; display: grid; gap: 4px; font-size: 0.85rem; color: var(--ink-soft); }
+
+@media (max-width: 840px) {
+  .roadmap-horizontal { grid-template-columns: 1fr; gap: var(--space-sm); }
+  .roadmap-horizontal::before { display: none; }
+  .roadmap-col { padding-top: 0; padding-left: 24px; }
+  .roadmap-col::before { left: 0; top: 4px; }
+}
+
+/* ============================================================
+   TARGET USER SEGMENTATION (PERSONAS)
+   ============================================================ */
+.persona-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: var(--space-md); flex-wrap: wrap; }
+.persona-tab {
+  background: transparent; border: 1.5px solid var(--line); padding: 8px 18px; border-radius: 100px;
+  font-weight: 600; font-size: 0.85rem; color: var(--ink-soft); transition: all 0.2s var(--ease-signature);
+}
+.persona-tab:hover { background: rgba(124, 92, 191, 0.04); border-color: var(--ink-soft); }
+.persona-tab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+.persona-panel { display: none; }
+.persona-panel.active { display: block; animation: smoothFadeIn 0.4s var(--ease-signature); }
+@keyframes smoothFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.persona-card {
+  background: var(--paper); border-radius: 20px; padding: var(--space-md); border: 1px solid var(--line);
+  display: grid; grid-template-columns: 180px 1fr; gap: var(--space-md);
+}
+@media (max-width: 680px) { .persona-card { grid-template-columns: 1fr; text-align: center; } }
+
+.persona-avatar {
+  width: 80px; height: 80px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 2.25rem; font-weight: 600; color: #fff; margin: 0 auto 12px;
+}
+.persona-avatar.p1 { background: linear-gradient(135deg, var(--purple), var(--purple-deep)); }
+.persona-avatar.p2 { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); }
+.persona-avatar.p3 { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); }
+.persona-meta { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); text-align: center; line-height: 1.4; }
+
+.persona-card h3 { margin-bottom: 4px; }
+.persona-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); margin-top: var(--space-sm); text-align: left; }
+@media (max-width: 520px) { .persona-detail-grid { grid-template-columns: 1fr; } }
+.persona-detail dt { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--teal-deep); font-weight: 700; margin-bottom: 2px; }
+.persona-detail dd { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* ============================================================
+   CONTENT TOPOLOGY & ECOSYSTEM BRAND ELEMENTS
+   ============================================================ */
+.brand-icon-headline { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.brand-icon-headline i { font-size: 1.35rem; }
+.platform-tag { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.05em; }
+
+.platform-card ul { list-style: none; margin-top: 10px; display: grid; gap: 6px; }
+.platform-card li { font-size: 0.85rem; color: var(--ink-soft); padding-left: 14px; position: relative; }
+.platform-card li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--purple); }
+
+/* ============================================================
+   ECONOMIC FUNNELS & MATRICES
+   ============================================================ */
+.revenue-stream { background: var(--paper); border-radius: var(--radius); padding: var(--space-md); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+.revenue-stream .stream-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.revenue-stream .stream-badge { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; padding: 4px 10px; border-radius: 100px; background: var(--teal-pale); color: var(--teal-deep); text-transform: uppercase; }
+
+.revenue-line { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 0; }
+.rl-title { font-weight: 600; font-size: 0.95rem; }
+.rl-sub { font-size: 0.8rem; color: var(--ink-soft); }
+.revenue-line .rl-price { font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; color: var(--purple-deep); background: var(--cream); padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+.funnel { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 580px; margin: var(--space-sm) auto 0; }
+.funnel-tier { text-align: center; padding: 18px var(--space-sm); border-radius: 12px; color: #fff; margin-bottom: 8px; width: 100%; opacity: 0; transform: scale(0.98); transition: transform 0.5s var(--ease-signature), opacity 0.5s var(--ease-signature); }
+.funnel-tier.reveal-visible { transform: scale(1); opacity: 1; }
+.funnel-tier .ft-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; }
+.funnel-tier .ft-num { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; margin: 2px 0; line-height: 1; }
+.funnel-tier .ft-desc { font-size: 0.8rem; opacity: 0.85; max-width: 440px; margin: 0 auto; line-height: 1.3; }
+
+.funnel-tier.tam { background: var(--purple-deep); }
+.funnel-tier.sam { background: var(--purple); width: 85%; }
+.funnel-tier.som { background: var(--teal-deep); width: 70%; }
+@media (max-width: 568px) { .funnel-tier.sam, .funnel-tier.som { width: 100%; } }
+
+/* ============================================================
+   IMPACT MATRIX & COMPETITIVE PILLARS
+   ============================================================ */
+.sdg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 768px) { .sdg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .sdg-grid { grid-template-columns: 1fr; } }
+
+.sdg-card { border-radius: 12px; padding: 16px; text-align: center; color: #fff; transition: transform 0.2s var(--ease-signature); }
+.sdg-card:hover { transform: translateY(-2px); }
+.sdg-card .sdg-num { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; opacity: 0.9; }
+.sdg-card .sdg-name { font-size: 0.85rem; font-weight: 600; margin-top: 4px; line-height: 1.2; }
+.sdg-card.sdg4 { background: #C5192D; } 
+.sdg-card.sdg8 { background: #A21942; } 
+.sdg-card.sdg10 { background: #DD1367; } 
+.sdg-card.sdg3 { background: #4C9F38; }
+
+.pillar { display: flex; gap: var(--space-sm); align-items: start; padding: var(--space-sm) 0; border-top: 1px solid var(--line); }
+.pillar:last-child { border-bottom: 1px solid var(--line); }
+.pillar-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: var(--purple-pale); color: var(--purple-deep); flex-shrink: 0; font-size: 1.05rem; }
+.pillar h3 { font-size: 1.1rem; }
+.pillar p { font-size: 0.9rem; margin-top: 2px; }
+
+.big-position { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2.5rem); text-align: center; max-width: 840px; margin: 0 auto; line-height: 1.25; }
+.big-position .accent { color: var(--gold); font-style: italic; font-weight: 500; }
+
+.tone-chips { display: flex; gap: 8px; justify-content: center; margin-top: var(--space-md); flex-wrap: wrap; }
+.tone-chip { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; background: rgba(251,246,236,0.08); padding: 6px 14px; border-radius: 100px; border: 1px solid rgba(251,246,236,0.15); }
+
+.engine-item { display: flex; gap: var(--space-sm); align-items: start; padding: var(--space-sm) 0; border-top: 1px solid var(--line); }
+.engine-item:last-child { border-bottom: 1px solid var(--line); }
+.engine-item .ei-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--teal-pale); color: var(--teal-deep); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.engine-item h3 { font-size: 1.1rem; }
+.engine-item p { font-size: 0.9rem; margin-top: 2px; }
+
+.voice-card { background: var(--paper); border-radius: 14px; padding: var(--space-sm); border: 1px solid var(--line); }
+.voice-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--teal-deep); font-weight: 700; display: block; margin-bottom: 6px; letter-spacing: 0.05em; }
+
+/* ============================================================
+   OPERATORS & TEAM SECTION
+   ============================================================ */
+.team-card { text-align: center; align-items: center; padding: var(--space-md) var(--space-sm); }
+.team-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--purple-pale); color: var(--purple-deep); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 600; font-size: 1.1rem; margin-bottom: 8px; }
+.team-role { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; color: var(--teal-deep); font-weight: 600; margin-bottom: 4px; letter-spacing: 0.05em; }
+
+/* ============================================================
+   HUD LAYER / SLIDE OVERLAYS & CONTROLS
+   ============================================================ */
+#section-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 800; display: flex; flex-direction: column; gap: 12px; }
+#section-dots button { width: 8px; height: 8px; border-radius: 50%; background: var(--line); position: relative; transition: background 0.2s, transform 0.2s; }
+#section-dots button.active { background: var(--purple); transform: scale(1.4); }
+#section-dots button:hover .dot-tooltip { opacity: 1; transform: translate(0, -50%); }
+.dot-tooltip {
+  position: absolute; right: 18px; top: 50%; transform: translate(4px, -50%); background: var(--ink); color: var(--cream);
+  padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s; font-family: var(--font-mono);
+}
+@media (max-width: 1200px) { #section-dots { display: none; } }
+
+#back-to-top {
+  position: fixed; bottom: 20px; right: 20px; background: var(--purple); color: #fff;
+  width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-hard); opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: all 0.3s var(--ease-signature); z-index: 850; font-size: 0.9rem;
+}
+#back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+#back-to-top:hover { background: var(--purple-deep); transform: translateY(-2px); }
+
+/* ============================================================
+   FOOTER UTILITIES
+   ============================================================ */
+.cta-section { text-align: center; }
+.final-line { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); margin-top: var(--space-lg); letter-spacing: 0.08em; }
+
+footer { background: var(--paper); border-top: 1px solid var(--line); padding: var(--space-md) 0; font-size: 0.88rem; }
+.footer-top { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
+.foot-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+.foot-links { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.foot-links a:hover { color: var(--purple); }
+.foot-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; color: var(--ink-soft); font-size: 0.8rem; font-family: var(--font-mono); }
+
+.text-center { text-align: center; }
+.mt-40 { margin-top: var(--space-sm); }
+</style>
+</head>
+<body>
+
+<div id="bridge-progress" aria-hidden="true">
+  <svg viewBox="0 0 1000 4" preserveAspectRatio="none">
+    <line x1="0" y1="2" x2="1000" y2="2" stroke="var(--line)" stroke-width="1.5"/>
+    <line id="bridge-fill" x1="0" y1="2" x2="1000" y2="2" stroke="url(#bridgeGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    <defs>
+      <linearGradient id="bridgeGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7C5CBF"/>
+        <stop offset="100%" stop-color="#E7A23D"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+
+<nav id="section-dots" aria-label="Section tracking dots"></nav>
+
+<button id="back-to-top" aria-label="Scroll back to hero cover page" onclick="scrollToTop()">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<header id="site-header">
+  <div class="container">
+    <a href="#hero" class="brand-mark">Gyan Setu <span class="sub-brand">College Jigree</span></a>
+    <div class="nav-scroll-wrap">
+      <nav class="primary-nav" id="primary-nav">
+        <a href="#what">What</a>
+        <a href="#problem">The Gap</a>
+        <a href="#solution">The Bridge</a>
+        <a href="#how">How It Works</a>
+        <a href="#users">Students</a>
+        <a href="#model">Model</a>
+        <a href="#market">Market</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#vision">Vision</a>
+      </nav>
+    </div>
+    <a href="#cta" class="nav-cta"><i class="fa-brands fa-whatsapp" style="font-size:14px;"></i> Connect With Us</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation drawer" aria-expanded="false">
+      <i data-lucide="menu" width="22" height="22"></i>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-nav">
+  <button class="close-btn" id="menu-close" aria-label="Close navigation panel"><i data-lucide="x" width="24" height="24"></i></button>
+  <a href="#what">What is Gyan Setu</a>
+  <a href="#problem">The Gap</a>
+  <a href="#solution">The Bridge</a>
+  <a href="#how">How It Works</a>
+  <a href="#users">Meet the Students</a>
+  <a href="#model">Business Model</a>
+  <a href="#market">Market</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#vision">Vision</a>
+  <a href="#cta">Connect With Us</a>
+</div>
+
+<main>
+
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div class="reveal visible">
+      <span class="hero-tagline">College Jigree · College Simplified · Life Unlocked</span>
+      <h1>500,000 students enter Nepal's universities every year.<br><em>Most arrive alone.</em></h1>
+      <p class="lede">Gyan Setu is the academic best friend every Nepali undergraduate never had — a creator-first platform turning free, honest, infotainment content into the guidance universities don't have time to give.</p>
+      <div class="hero-ctas">
+        <a href="#solution" class="btn-primary">See how it works <i data-lucide="arrow-right" width="16" height="16"></i></a>
+        <a href="#market" class="btn-ghost">The opportunity <i data-lucide="trending-up" width="16" height="16"></i></a>
+      </div>
+      <div class="hero-stat-strip">
+        <div class="hero-stat"><span class="num" data-count="800" data-suffix="K">0</span><span class="label">addressable students nationwide</span></div>
+        <div class="hero-stat"><span class="num" data-count="6" data-suffix="">Month 6</span><span class="label">projected break-even, self-funded</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="float-chip chip-1"><i data-lucide="sparkles" width="13" height="13"></i> Trust-built, not sold</div>
+      <div class="bridge-card">
+        <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gyan Setu Structural Bridge Vector Model">
+          <rect x="0" y="0" width="400" height="180" fill="#F2EAD8"/>
+          <circle cx="335" cy="55" r="26" fill="#E7A23D" opacity="0.85"/>
+          <path d="M0,180 L0,140 Q45,110 90,140 L110,180 Z" fill="#DDF0EC"/>
+          <path d="M0,180 L0,155 Q35,130 70,155 L80,180 Z" fill="#2F9C93" opacity="0.55"/>
+          <rect x="300" y="120" width="20" height="60" fill="#7C5CBF" opacity="0.5"/>
+          <rect x="325" y="95" width="24" height="85" fill="#4A3564" opacity="0.6"/>
+          <rect x="354" y="115" width="18" height="65" fill="#7C5CBF" opacity="0.4"/>
+          <path d="M40,190 Q200,120 360,190" fill="none" stroke="#4A3564" stroke-width="6" stroke-linecap="round"/>
+          <path d="M40,190 Q200,120 360,190" fill="none" stroke="#E7A23D" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/>
+          <line x1="90" y1="163" x2="90" y2="190" stroke="#4A3564" stroke-width="2.5"/>
+          <line x1="140" y1="140" x2="140" y2="190" stroke="#4A3564" stroke-width="2.5"/>
+          <line x1="200" y1="122" x2="200" y2="190" stroke="#4A3564" stroke-width="2.5"/>
+          <line x1="260" y1="140" x2="260" y2="190" stroke="#4A3564" stroke-width="2.5"/>
+          <line x1="310" y1="163" x2="310" y2="190" stroke="#4A3564" stroke-width="2.5"/>
+          <rect x="0" y="190" width="400" height="90" fill="#FBF6EC"/>
+          <rect x="30" y="205" width="30" height="24" fill="#7C5CBF" opacity="0.25" rx="2"/>
+          <path d="M25,205 L45,188 L65,205 Z" fill="#4A3564" opacity="0.5"/>
+          <rect x="315" y="195" width="16" height="45" fill="#7C5CBF" opacity="0.3"/>
+          <rect x="335" y="180" width="20" height="60" fill="#4A3564" opacity="0.4"/>
+          <rect x="360" y="200" width="14" height="40" fill="#7C5CBF" opacity="0.3"/>
+          <circle cx="200" cy="112" r="6" fill="#E7A23D"/>
+          <line x1="200" y1="118" x2="200" y2="132" stroke="#E7A23D" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="bridge-caption"><span>Humla</span><span>·</span><span>Kathmandu</span></div>
+      <div class="float-chip chip-2"><i data-lucide="heart-handshake" width="13" height="13"></i> SDG 4 · 8 · 10 · 3</div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Product Profile</span>
+      <h2>Not a classroom. The friend who explains what the classroom skipped.</h2>
+      <p class="lede">Gyan Setu, running its student ecosystem under <strong>College Jigree</strong>, is a creator-first digital platform delivering free academic, career, and college-life support directly across mobile platforms.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card">
+        <div class="icon-wrap"><i data-lucide="graduation-cap"></i></div>
+        <h3>Academic skill-building</h3>
+        <p>How to write essays, request evaluation rubrics, implement active recall systems, and handle exam season pressure loops.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap teal"><i data-lucide="compass"></i></div>
+        <h3>Career clarity mapping</h3>
+        <p>Actionable support lines for ambitious undergraduates to identify pathways and engineer resumes with conversion leverage.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap gold"><i data-lucide="hand-heart"></i></div>
+        <h3>Emotional navigation</h3>
+        <p>Honest content systems and highly affordable, non-clinical counselling interventions addressing chronic choice anxiety.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">01 · Systemic Gaps</span>
+      <h2>The gap between Humla and Kathmandu was never intelligence. It was access.</h2>
+      <p class="lede">Nepal's higher education infrastructure processes nearly half a million new university entrants every year. Most arrive alone and underprepared.</p>
+    </div>
+
+    <div class="grid grid-4 reveal">
+      <div class="stat-card negative"><span class="num" data-count="28.1" data-suffix="%">0</span><div class="desc">systemic drop-out rate due to weak foundations</div></div>
+      <div class="stat-card"><span class="num" data-count="500" data-suffix="K">0</span><div class="desc">entrants annually navigating tracks with no guide</div></div>
+      <div class="stat-card negative"><span class="num" data-count="60" data-suffix="%">0</span><div class="desc">undergraduates facing chronic procrastination blocks</div></div>
+      <div class="stat-card negative"><span class="num" data-count="40" data-suffix="%">0</span><div class="desc">experiencing severe test performance anxiety</div></div>
+    </div>
+
+    <div class="gap-quote reveal">
+      "This is not a talent gap. It is an information and access gap. The students who thrive are those whose families could afford better schools. That is not merit — that is inheritance."
+      <div class="source-tag">Source: National Statistics Office, Nepal 2024</div>
+    </div>
+
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <div class="icon-wrap"><i data-lucide="school"></i></div>
+        <h3>Preparation inequality loops</h3>
+        <p>Urban core students enter campuses equipped with English-medium instruction and digital tool familiarity. Regional entries encounter unguided expectations.</p>
+      </div>
+      <div class="card">
+        <div class="icon-wrap teal"><i data-lucide="brain"></i></div>
+        <h3>Opaque institutional capacity</h3>
+        <p>Under-resourced universities face high structural operational constraints, leaving college identity stress entirely unaddressed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why-now">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Strategic Timing</span>
+      <h2>Four converging macro forces creating our window</h2>
+      <p class="lede">Early movers within Nepal's educational infotainment vertical retain disproportionate organic scale advantages before space density scales.</p>
+    </div>
+    <div class="reveal">
+      <div class="force-row">
+        <span class="force-num">01</span>
+        <div><h3>TikTok organic algorithm zenith</h3><p class="muted">Organic discoverability across Nepal is at its historical peak. A single strategic educational asset can reach 100,000 users without ad spend.</p></div>
+      </div>
+      <div class="force-row">
+        <span class="force-num">02</span>
+        <div><h3>Normalized digital learning patterns</h3><p class="muted">Post-pandemic student groups treat short-form digital assets as standard resource infrastructure; mobile internet density exceeds 90%.</p></div>
+      </div>
+      <div class="force-row">
+        <span class="force-num">03</span>
+        <div><h3>Empty commercial partner market</h3><p class="muted">EdTech organizations, coaching tracks, and stationery brands possess zero consolidated, trusted creator channels to target undergraduates.</p></div>
+      </div>
+      <div class="force-row">
+        <span class="force-num">04</span>
+        <div><h3>Gen Z wellbeing recognition</h3><p class="muted">Students are actively lifestyle-normalizing open discussions regarding academic burnout, demanding authentic peer-to-peer resource pipelines.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="solution">
+  <div class="container">
+    <div class="section-head centered reveal">
+      <span class="eyebrow">02 · System Design</span>
+      <h2>We do not replicate the classroom.<br>We fill the gaps it leaves.</h2>
+      <p class="lede">Content → Trust → Revenue. The creator model optimized for an information-hungry but paywall-resistant consumer demographic.</p>
+    </div>
+
+    <div class="flywheel-wrap reveal">
+      <div class="flywheel">
+        <svg class="fw-ring" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150"/></svg>
+        <div class="fw-node n1">FREE INFOTAINMENT<span class="fw-sub">Always open. No payroll block.</span></div>
+        <div class="fw-node n2">AUDIENCE VOLUME<span class="fw-sub">Organic scale generation.</span></div>
+        <div class="fw-node n3">PREMIUM CONVERSION<span class="fw-sub">Where business revenue lives.</span></div>
+        <div class="fw-node n4">BASELINE TRUST<span class="fw-sub">The core structural moat.</span></div>
+        <div class="fw-center">Revenue follows trust.<br>Trust follows content.</div>
+      </div>
+    </div>
+
+    <p class="text-center muted reveal" style="max-width:640px; margin:24px auto 0;">Gyan Setu builds extensive organic scale via <strong>College Jigree</strong> free utility pipelines before presenting structured premium transactional services to verified users.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The mechanism</span>
+      <h2>How it works: the trust-to-conversion flywheel</h2>
+      <p class="lede">A student who has followed Gyan Setu for three months is far more willing to pay for a personal session than a cold prospect ever will be.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <span class="phase-tag">Phase 1 · Discover</span>
+        <h3>Free infotainment, everywhere students already are</h3>
+        <p class="muted">5 TikToks + 3 Instagram posts + 1 YouTube video every week. Every piece answers one real question a Nepali student actually asks. 100% organic growth for the first five months.</p>
+      </div>
+      <div class="timeline-item alt">
+        <span class="phase-tag">Phase 2 · Trust</span>
+        <h3>Consistent value builds a genuine relationship</h3>
+        <ul>
+          <li>Campus ambassadors at 10+ colleges</li>
+          <li>Community groups and direct DM engagement</li>
+          <li>10K followers at 8% engagement beats 50K at 1%</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <span class="phase-tag">Phase 3 · Convert</span>
+        <h3>In-person services, once trust is established</h3>
+        <ul>
+          <li>Career Guidance Sessions — NPR 1,000–1,500</li>
+          <li>College Transition Counseling — NPR 1,200–2,000</li>
+          <li>Cohort Application Workshops — NPR 800–1,200</li>
+          <li>Brand partnerships run in parallel throughout</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="users">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">User Profiles</span>
+      <h2>Meet the Undergraduates: Three Sides of the Same Struggle</h2>
+      <p class="lede">All three require a structured guide that communicates natively, not institutionally.</p>
+    </div>
+
+    <div class="persona-tabs reveal" role="tablist">
+      <button class="persona-tab active" data-tab="p1" role="tab" aria-selected="true">Sunita · Surkhet</button>
+      <button class="persona-tab" data-tab="p2" role="tab" aria-selected="false">Roshan · Pokhara</button>
+      <button class="persona-tab" data-tab="p3" role="tab" aria-selected="false">Priya · Kathmandu</button>
+    </div>
+
+    <div class="reveal">
+      <div class="persona-panel active" id="panel-p1">
+        <div class="persona-card">
+          <div>
+            <div class="persona-avatar p1">S</div>
+            <div class="persona-meta">20 · BBS 1st Year<br>First-generation university track</div>
+          </div>
+          <div>
+            <h3>Sunita from Surkhet</h3>
+            <p class="muted">Enrolled at a regional campus framework. Spends 3–4 hours processing video media daily across mobile networks.</p>
+            <div class="persona-detail-grid">
+              <div class="persona-detail"><dt>System Barriers</dt><dd>Friction with sudden English lectures, unguided GPA matrices, and deep hesitation to voice navigation requests.</dd></div>
+              <div class="persona-detail"><dt>Platform Vector</dt><dd>TikTok-first consumer. Tracks hyper-relatable regional validation content loops.</dd></div>
+              <div class="persona-detail"><dt>Monetization Curve</dt><dd>NPR 500–999 for diagnostic deep-dives once relational authenticity is locked.</dd></div>
+              <div class="persona-detail"><dt>Ecosystem Utility</dt><dd>Native language baseline academic maps that strip structural intimidation metrics.</dd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-panel" id="panel-p2">
+        <div class="persona-card">
+          <div>
+            <div class="persona-avatar p2">R</div>
+            <div class="persona-meta">22 · BBA 3rd Year<br>Transition Phase Anxiety</div>
+          </div>
+          <div>
+            <h3>Roshan from Pokhara</h3>
+            <p class="muted">Attending a private campus framework with good access parameters, but highly anxious regarding upcoming graduation lines.</p>
+            <div class="persona-detail-grid">
+              <div class="persona-detail"><dt>System Barriers</dt><dd>Possesses an unbuilt CV matrix with zero early corporate internship data footprints.</dd></div>
+              <div class="persona-detail"><dt>Platform Vector</dt><dd>Instagram and YouTube focus. Actively searches for transition and portfolio optimization vectors.</dd></div>
+              <div class="persona-detail"><dt>Monetization Curve</dt><dd>NPR 999–1,500 for custom 1:1 career roadmapping tracks following deep nurturing.</dd></div>
+              <div class="persona-detail"><dt>Ecosystem Utility</dt><dd>Curated career portfolio development pathways and secure peer leadership channels.</dd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="persona-panel" id="panel-p3">
+        <div class="persona-card">
+          <div>
+            <div class="persona-avatar p3">P</div>
+            <div class="persona-meta">21 · BA 2nd Year<br>Choice Paradox Paralysis</div>
+          </div>
+          <div>
+            <h3>Priya from Kathmandu</h3>
+            <p class="muted">Urban core background, fluent instructional capability. Follows macro international assets but lacks localized execution visibility.</p>
+            <div class="persona-detail-grid">
+              <div class="persona-detail"><dt>System Barriers</dt><dd>Severe option paralysis coupled with highly demanding structural family expectations.</dd></div>
+              <div class="persona-detail"><dt>Platform Vector</dt><dd>High LinkedIn and Instagram content creator activity loops.</dd></div>
+              <div class="persona-detail"><dt>Monetization Curve</dt><dd>NPR 1,500–2,500 for high-touch custom transition counseling tracks.</dd></div>
+              <div class="persona-detail"><dt>Ecosystem Utility</dt><dd>Authentic identity space optimization and acceleration pathways into ambassador roles.</dd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosystem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ecosystem Architecture</span>
+      <h2>Multi-Platform Topology Optimization</h2>
+      <p class="lede">Content operates as our baseline distribution engine: 36 high-yield nodes deployed monthly on 100% organic tracks early.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card platform-card">
+        <div class="brand-icon-headline">
+          <i class="fa-brands fa-tiktok" style="color: #000000;"></i>
+          <span class="platform-tag">Discovery Framework</span>
+        </div>
+        <h3>TikTok Engine</h3>
+        <p>60–90 second hyper-targeted hook formats addressing core structural student friction parameters directly.</p>
+        <ul>
+          <li>Exam Season Survival Metrics</li>
+          <li>Career Pathway Clarity Weeks</li>
+          <li>Academic Burnout Diagnostics</li>
+        </ul>
+      </div>
+      <div class="card platform-card">
+        <div class="brand-icon-headline">
+          <i class="fa-brands fa-instagram" style="color: #E1306C;"></i>
+          <span class="platform-tag">Community Interaction</span>
+        </div>
+        <h3>Instagram &amp; Threads</h3>
+        <p>Visual resource carousels, action checklists, performance templates, and continuous interactive audience loops.</p>
+        <ul>
+          <li>Campus-Specific Digital Groups</li>
+          <li>Direct broadcast pipeline structures</li>
+          <li>Safe localized peer networks</li>
+        </ul>
+      </div>
+      <div class="card platform-card">
+        <div class="brand-icon-headline">
+          <i class="fa-brands fa-youtube" style="color: #FF0000;"></i>
+          <span class="platform-tag">Evergreen Knowledge</span>
+        </div>
+        <h3>YouTube Database</h3>
+        <p>4–8 minute deeply technical navigation guides built for long-tail user search index visibility.</p>
+        <ul>
+          <li>Comprehensive scholarship blueprints</li>
+          <li>Live counseling case previews</li>
+          <li>Structured essay development steps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="model">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Economic Infrastructure</span>
+      <h2>Dual-Engine Sustainable Commercial Monetization</h2>
+      <p class="lede">Corporate entities finance scale parameters to target aggregate attention, while premium human diagnostic sessions monetize deep custom conversion pipelines.</p>
+    </div>
+
+    <div class="grid grid-2 reveal">
+      <div class="revenue-stream">
+        <div class="stream-head">
+          <h3 style="margin:0;">Brand Partnerships</h3>
+          <span class="stream-badge">Month 4 Active Deployment</span>
+        </div>
+        <div class="revenue-line"><div><div class="rl-title">Sponsored Integrations</div><div class="rl-sub">Natural value placements inside main tracks</div></div><div class="rl-price">NPR 15K–50K / Asset</div></div>
+        <div class="revenue-line"><div><div class="rl-title">Strategic Brand Retainers</div><div class="rl-sub">Long-tail enterprise campaign associations</div></div><div class="rl-price">NPR 30K–80K / Mo</div></div>
+        <div class="revenue-line"><div><div class="rl-title">Programmatic Affiliate Flow</div><div class="rl-sub">Referral monetization via student utility software</div></div><div class="rl-price">NPR 5K–15K / Mo</div></div>
+      </div>
+
+      <div class="revenue-stream">
+        <div class="stream-head">
+          <h3 style="margin:0;">High-Touch In-Person Support</h3>
+          <span class="stream-badge">Month 6 Trust Conversions</span>
+        </div>
+        <div class="revenue-line"><div><div class="rl-title">Custom Career Mapping</div><div class="rl-sub">45-minute personal placement optimization</div></div><div class="rl-price">NPR 1,000–1,500</div></div>
+        <div class="revenue-line"><div><div class="rl-title">College Transition Counseling</div><div class="rl-sub">Non-clinical structured guidance networks</div></div><div class="rl-price">NPR 1,200–2,000</div></div>
+        <div class="revenue-line"><div><div class="rl-title">Cohort Application Workshops</div><div class="rl-sub">3-hour target topic group exercises</div></div><div class="rl-price">NPR 800–1,200</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Market Topology</span>
+      <h2>800,000 Undergraduates. Unoccupied Strategic Space.</h2>
+      <p class="lede">No professional creator hub inside Nepal addresses college navigation loops with high-quality, consistent media assets.</p>
+    </div>
+
+    <div class="funnel reveal">
+      <div class="funnel-tier tam"><span class="ft-label">TAM (Total Addressable Market)</span><div class="ft-num">800K</div><div class="ft-desc">All enrolled undergraduates (~500K) + high school graduates passout channels (~300K) nationwide.</div></div>
+      <div class="funnel-tier sam"><span class="ft-label">SAM (Serviceable Addressable Market)</span><div class="ft-num">440K</div><div class="ft-desc">Social-media active students operating exterior to immediate Kathmandu Valley lines.</div></div>
+      <div class="funnel-tier som"><span class="ft-label">SOM (Serviceable Obtainable Market) · Year 3</span><div class="ft-num">22K</div><div class="ft-desc">Year 3 captured organic network threshold yielding 300–440 premium service conversions.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="moat">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Strategic Advantages</span>
+      <h2>First-Mover Operational Advantage</h2>
+    </div>
+    <div class="reveal">
+      <div class="pillar">
+        <div class="pillar-icon"><i data-lucide="map-off"></i></div>
+        <div><h3>Unoccupied space capture</h3><p class="muted">Undergraduates currently receive zero dedicated infotainment support metrics, paving entry paths for early ecosystem dominance.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><i data-lucide="shield-check"></i></div>
+        <div><h3>The relationship moat</h3><p class="muted">Baseline trust units consolidated in Phase 1 create high user retention that technology layers cannot easily replicate.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><i data-lucide="badge-check"></i></div>
+        <div><h3>Academic lens authority</h3><p class="muted">Founding structure rooted inside KU MDEVS development frameworks provides native voice credibility.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon"><i data-lucide="piggy-bank"></i></div>
+        <div><h3>Lean capital operations</h3><p class="muted">Extremely light early operational burn rate funded by organic audience scale loops with zero external debt weight.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="positioning">
+  <div class="container">
+    <div class="section-head centered reveal">
+      <span class="eyebrow">Core Positioning Matrix</span>
+    </div>
+    <div class="big-position reveal">"Gyan Setu — <span class="accent">College Jigree:</span> College Simplified. Life Unlocked."</div>
+    <p class="text-center muted reveal" style="max-width:600px; margin:28px auto 0;">Duolingo's structural habit-building loop meets Khan Academy's baseline execution depth, built contextually for Nepal.</p>
+    <div class="tone-chips reveal">
+      <span class="tone-chip">Natively Warm</span>
+      <span class="tone-chip">Direct Metrics</span>
+      <span class="tone-chip">Slightly Irreverent</span>
+      <span class="tone-chip">Anti-Corporate Voice</span>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Social Impact Framework</span>
+      <h2>An Equity Infrastructure That Capitalizes Itself</h2>
+      <p class="lede">Enterprise monetization streams completely cover structural operation baselines, opening identical utility assets to Surkhet and Kathmandu concurrently.</p>
+    </div>
+    <div class="sdg-grid reveal">
+      <div class="sdg-card sdg4"><div class="sdg-num">SDG 4</div><div class="sdg-name">Quality Education Inclusive Access</div></div>
+      <div class="sdg-card sdg8"><div class="sdg-num">SDG 8</div><div class="sdg-name">Decent Work Employment Mapping</div></div>
+      <div class="sdg-card sdg10"><div class="sdg-num">SDG 10</div><div class="sdg-name">Reduced Regional Inequality Layers</div></div>
+      <div class="sdg-card sdg3"><div class="sdg-num">SDG 3</div><div class="sdg-name">Good Health Mental Safety Spaces</div></div>
+    </div>
+    <div class="grid grid-4 reveal" style="margin-top:36px;">
+      <div class="stat-card"><span class="num" data-count="60" data-suffix="%+">0</span><div class="desc">followers targeted outside urban valley cores</div></div>
+      <div class="stat-card"><span class="num" data-count="30" data-suffix="-day">0</span><div class="desc">continuous user milestone tracking follow-ups</div></div>
+      <div class="stat-card"><span class="num" data-count="0" data-suffix="">Pre/Post</span><div class="desc">stress parameter tracking round session nodes</div></div>
+      <div class="stat-card"><span class="num" data-count="6" data-suffix="-mo">0</span><div class="desc">longitudinal career track placement logging</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="growth">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Distribution Metrics</span>
+      <h2>In the Creator Business Framework, Content IS Marketing</h2>
+      <p class="lede">Capital is fully allocated into public asset production and editing precision, bypassing standard paid advertising waste networks.</p>
+    </div>
+    <div class="grid grid-2" style="gap: clamp(2rem, 5vw, 4rem);">
+      <div class="engine-list reveal">
+        <div class="engine-item"><div class="ei-icon"><i class="fa-brands fa-tiktok" style="font-size: 16px;"></i></div><div><h3>Algorithm Leverage</h3><p class="muted">TikTok discovery engines reward immediate watch metrics over historical follower volumes, minimizing initial scale resistance.</p></div></div>
+        <div class="engine-item"><div class="ei-icon"><i data-lucide="users"></i></div><div><h3>Micro-creator Seeding Loops</h3><p class="muted">Engaging 10–15 peer creators retaining active micro attention bases to validate early distribution events.</p></div></div>
+        <div class="engine-item"><div class="ei-icon"><i data-lucide="school"></i></div><div><h3>Ambassador Architecture</h3><p class="muted">Ramping physical campus reps across 10+ core colleges to generate word-of-mouth visibility.</p></div></div>
+      </div>
+      <div class="reveal" style="display:flex; flex-direction:column; gap:16px; justify-content: center;">
+        <div class="voice-card"><span class="voice-label">TikTok Anchor Hook</span>"Things your college intentionally chose never to tell you. 60 seconds. Watch until the end."</div>
+        <div class="voice-card"><span class="voice-label">Relational DM Parameter</span>Every communication loop is processed humanly and individually. Relationship is our prime operating asset.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Runway Vectors</span>
+      <h2>Scale Phases to 50,000 Engaged Profiles</h2>
+      <p class="lede">Ecosystem break-even locked by Month 6, driving toward absolute capital recovery by Month 14 without external debt lines.</p>
+    </div>
+
+    <div class="roadmap-horizontal reveal">
+      <div class="roadmap-col">
+        <span class="phase-tag">MVP Launch · Months 1–3</span>
+        <h3>Ecosystem Initialization</h3>
+        <ul>
+          <li>TikTok + IG channel deployment</li>
+          <li>30 core educational utilities</li>
+          <li>First brand validation models</li>
+        </ul>
+      </div>
+      <div class="roadmap-col alt">
+        <span class="phase-tag">Phase 2 · Months 4–8</span>
+        <h3>Revenue Capture</h3>
+        <ul>
+          <li>Secure corporate sponsorship</li>
+          <li>YouTube channel expansion rails</li>
+          <li>Initialize pilot offline mappings</li>
+        </ul>
+      </div>
+      <div class="roadmap-col">
+        <span class="phase-tag">Phase 3 · Months 9–18</span>
+        <h3>System Operations</h3>
+        <ul>
+          <li>Normalize workshop flows</li>
+          <li>Ramp monthly run rates past 150K</li>
+          <li>Scale reach toward 20K users</li>
+        </ul>
+      </div>
+      <div class="roadmap-col alt">
+        <span class="phase-tag">Phase 4 · Year 3+</span>
+        <h3>Ecosystem Maturity</h3>
+        <ul>
+          <li>Expand footprints to regions</li>
+          <li>Target monthly returns past 400K</li>
+          <li>Ecosystem audience cross 50K</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid grid-3 reveal" style="margin-top:48px;">
+      <div class="stat-card"><span class="num" data-count="247" data-suffix="K">0</span><div class="desc">NPR total self-funded startup configuration footprint</div></div>
+      <div class="stat-card"><span class="num" data-count="6" data-suffix="">Month 6</span><div class="desc">projected self-sustainability break-even point</div></div>
+      <div class="stat-card"><span class="num" data-count="410" data-suffix="K">0</span><div class="desc">NPR targeted baseline running model revenue by Month 24</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="team">
+  <div class="container">
+    <div class="section-head centered reveal">
+      <span class="eyebrow">Founding Operators</span>
+      <h2>Built by Students, Rooted in Lived Experience</h2>
+      <p class="lede">Every operator is native to Kathmandu University MDEVS lines, handling structural inequality through practical execution.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="card team-card"><div class="team-avatar">VA</div><h3>Venisha Acharya</h3><div class="team-role">Co-Founder</div><p class="muted">MDEVS 2025, Kathmandu University Department of Development Studies.</p></div>
+      <div class="card team-card"><div class="team-avatar">RG</div><h3>Ranjita Ghimire</h3><div class="team-role">Co-Founder</div><p class="muted">MDEVS 2025, Kathmandu University Department of Development Studies.</p></div>
+      <div class="card team-card"><div class="team-avatar">SS</div><h3>Shree Krishna Shakya</h3><div class="team-role">Co-Founder</div><p class="muted">MDEVS 2025, Kathmandu University Department of Development Studies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <div class="container">
+    <div class="section-head centered reveal" style="margin-bottom: 0;">
+      <span class="eyebrow">The Vision Horizon</span>
+      <h2>Every undergraduate deserves a fair shot — independent of family asset matrices.</h2>
+      <p class="lede" style="margin:12px auto 0; max-width: 680px;">We resolve execution variances separating distant regional hubs from urban core systems through decentralized public networks. Corporate integrations completely fund entry access lines for every single student.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="container">
+    <span class="eyebrow" style="justify-content:center;">Enterprise Activation</span>
+    <h2>This is not just a content business.</h2>
+    <p class="lede" style="margin:0 auto; text-align:center; max-width:580px;">It is a highly efficient equity mechanism that capitalizes its own growth parameters. Let's construct modern educational pathways together.</p>
+    <div class="hero-ctas reveal" style="justify-content:center; margin-top:32px;">
+      <a href="https://wa.me/9779800000000" target="_blank" class="btn-primary" style="background:#25D366; box-shadow:0 10px 20px -8px rgba(37,211,102,0.35);"><i class="fa-brands fa-whatsapp" style="font-size:15px;"></i> Chat on WhatsApp</a>
+      <a href="mailto:hello@gyansetu.np" class="btn-primary"><i class="fa-solid fa-envelope"></i> Partner With Us</a>
+    </div>
+    <div class="final-line">Gyan Setu — College Jigree</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="foot-brand">Gyan Setu</div>
+        <p style="margin-top:6px; max-width:320px; color: var(--ink-soft);">Ecosystem infrastructure closing regional equity gaps through localized infotainment utilities.</p>
+      </div>
+      <nav class="foot-links">
+        <a href="#what">Ecosystem</a>
+        <a href="#model">Model Matrix</a>
+        <a href="#market">Funnel Metrics</a>
+        <a href="#roadmap">Timelines</a>
+        <a href="#team">Operators</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Kathmandu University School of Arts · MDEVS 2025</span>
+      <span>Evolving Local Parity · SDG 4 · 8 · 10 · 3</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   Lucide Icons Engine Initialization
+   ============================================================ */
+lucide.createIcons();
+
+/* ============================================================
+   Adaptive Navbar Header Scrolling Behaviors
+   ============================================================ */
+const header = document.getElementById('site-header');
+const backToTopBtn = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  header.classList.toggle('scrolled', scrollY > 20);
+  
+  if (scrollY > 400) {
+    backToTopBtn.classList.add('visible');
+  } else {
+    backToTopBtn.classList.remove('visible');
+  }
+}, { passive:true });
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+/* ============================================================
+   Mobile Navigation Panel Transitions
+   ============================================================ */
+const menuToggle = document.getElementById('menu-toggle');
+const menuClose = document.getElementById('menu-close');
+const mobileNav = document.getElementById('mobile-nav');
+
+function openMobileNav(){ 
+  mobileNav.classList.add('open'); 
+  menuToggle.setAttribute('aria-expanded','true'); 
+}
+function closeMobileNav(){ 
+  mobileNav.classList.remove('open'); 
+  menuToggle.setAttribute('aria-expanded','false'); 
+}
+
+menuToggle.addEventListener('click', openMobileNav);
+menuClose.addEventListener('click', closeMobileNav);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+
+/* ============================================================
+   Hardware Accelerated Linear Bridge Scroll Progress
+   ============================================================ */
+const bridgeFill = document.getElementById('bridge-fill');
+function updateBridge(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? scrollTop / docHeight : 0;
+  const offset = 2000 - (2000 * Math.min(pct, 1));
+  bridgeFill.style.strokeDashoffset = offset;
+}
+window.addEventListener('scroll', updateBridge, { passive:true });
+updateBridge();
+
+/* ============================================================
+   High-Performance Reveal Configurations & Stagger Enhancements
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      
+      if (entry.target.id === 'how') {
+        const items = entry.target.querySelectorAll('.timeline-item');
+        items.forEach((item, idx) => {
+          setTimeout(() => {
+            item.classList.add('active-item');
+          }, idx * 150);
+        });
+      }
+
+      if (entry.target.querySelector('.funnel-tier') || entry.target.querySelector('.roadmap-col')) {
+        const nodes = entry.target.querySelectorAll('.funnel-tier, .roadmap-col');
+        nodes.forEach(node => node.classList.add('reveal-visible'));
+      }
+
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+revealEls.forEach(el => revealObserver.observe(el));
+
+const scrollSectionsForTimeline = document.querySelectorAll('section, #how, #market, #roadmap');
+scrollSectionsForTimeline.forEach(s => revealObserver.observe(s));
+
+/* ============================================================
+   Eased Numeric Transition Systems (Counters)
+   ============================================================ */
+const counters = document.querySelectorAll('.num[data-count]');
+function animateCounter(el){
+  const target = parseFloat(el.getAttribute('data-count'));
+  const suffix = el.getAttribute('data-suffix') || '';
+  const isDecimal = String(target).includes('.');
+  const duration = 1200;
+  const start = performance.now();
+  function tick(now){
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 4); 
+    const value = target * eased;
+    el.textContent = (isDecimal ? value.toFixed(1) : Math.round(value)) + suffix;
+    if(progress < 1){ requestAnimationFrame(tick); }
+  }
+  requestAnimationFrame(tick);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      animateCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+counters.forEach(c => counterObserver.observe(c));
+
+/* ============================================================
+   Eased Tab Shifts (User Panels)
+   ============================================================ */
+const personaTabs = document.querySelectorAll('.persona-tab');
+personaTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    personaTabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.persona-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected','true');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   HUD Indicators & Top Tab Hash Routing Synchronizer
+   ============================================================ */
+const sections = Array.from(document.querySelectorAll('main section[id]'));
+const navLinks = document.querySelectorAll('#primary-nav a');
+const dotsNav = document.getElementById('section-dots');
+
+const dotSections = sections.filter(s => ['what','problem','solution','how','users','model','market','roadmap','vision'].includes(s.id));
+dotSections.forEach(sec => {
+  const btn = document.createElement('button');
+  btn.dataset.target = sec.id;
+  btn.setAttribute('aria-label', 'Navigate slide to ' + sec.id);
+  const tip = document.createElement('span');
+  tip.className = 'dot-tooltip';
+  tip.textContent = sec.id === 'how' ? 'How It Works' : sec.id.charAt(0).toUpperCase() + sec.id.slice(1);
+  btn.appendChild(tip);
+  btn.addEventListener('click', () => {
+    const targetElement = document.getElementById(sec.id);
+    if(targetElement) {
+      targetElement.scrollIntoView({behavior:'smooth'});
+    }
+  });
+  dotsNav.appendChild(btn);
+});
+const dotButtons = dotsNav.querySelectorAll('button');
+
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const hash = link.getAttribute('href');
+    const targetElement = document.querySelector(hash);
+    if(targetElement) {
+      targetElement.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      const id = entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      dotButtons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+    }
+  });
+}, { threshold: 0.15, rootMargin: '-15% 0px -15% 0px' });
+sections.forEach(s => sectionObserver.observe(s));
+
+/* ============================================================
+   Global Presenter Keynote Keyboard Event Hooks
+   ============================================================ */
+document.addEventListener('keydown', (e) => {
+  if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if(e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  e.preventDefault();
+  const viewportMid = window.scrollY + window.innerHeight / 2;
+  let idx = sections.findIndex(s => s.offsetTop + s.offsetHeight > viewportMid);
+  if(idx === -1) idx = sections.length - 1;
+  let targetIdx = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? idx + 1 : idx - 1;
+  targetIdx = Math.max(0, Math.min(sections.length - 1, targetIdx));
+  sections[targetIdx].scrollIntoView({ behavior:'smooth' });
+});
+</script>
+</body>
+</html>
